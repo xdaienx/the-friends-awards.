@@ -3,244 +3,190 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Friends Awards 2026</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
-
-:root {
-  --gold: #d8b56a;
-  --gold-light: #f3dfaa;
-  --black: #090909;
-  --panel: #15130f;
-  --muted: #a59b88;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--black);
-  color: #f7f1e6;
-  font-family: 'Montserrat', sans-serif;
-}
-header {
-  min-height: 390px;
-  padding: 65px 20px 55px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  background:
-    radial-gradient(ellipse at center, #4b391b55 0%, transparent 65%),
-    linear-gradient(180deg, #17130c, #090909);
-  border-bottom: 1px solid #9b793b66;
-}
-.eyebrow {
-  color: var(--gold);
-  letter-spacing: 5px;
-  font-size: 10px;
-  text-transform: uppercase;
-}
-h1 {
-  font-family: 'Cinzel', serif;
-  font-size: clamp(34px, 8vw, 65px);
-  line-height: 1.15;
-  font-weight: 500;
-  letter-spacing: 3px;
-  margin: 22px 0 12px;
-}
-h1 span { color: var(--gold); }
-.subtitle {
-  color: #c8bdab;
-  font-size: 12px;
-  letter-spacing: 3px;
-}
-.star {
-  color: var(--gold);
-  font-size: 23px;
-  margin: 22px 0;
-}
-main {
-  width: min(680px, 92%);
-  margin: 42px auto 80px;
-}
-.intro {
-  text-align: center;
-  margin-bottom: 35px;
-}
-.intro h2 {
-  font-family: 'Cinzel', serif;
-  font-weight: 400;
-  color: var(--gold-light);
-  font-size: 23px;
-}
-.intro p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
-}
-.progress-wrap {
-  margin: 28px 0;
-  color: var(--gold);
-  font-size: 11px;
-  letter-spacing: 1px;
-}
-.progress {
-  height: 3px;
-  background: #393126;
-  margin-top: 10px;
-}
-.progress-bar {
-  height: 100%;
-  width: 0%;
-  background: var(--gold);
-  transition: width .2s;
-}
-.category {
-  background: linear-gradient(145deg, #191610, #100f0d);
-  border: 1px solid #725b31;
-  padding: 23px 20px;
-  margin: 17px 0;
-}
-.number {
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 3px;
-}
-.category h3 {
-  font-family: 'Cinzel', serif;
-  font-weight: 500;
-  font-size: 19px;
-  margin: 10px 0 18px;
-}
-.options {
-  display: grid;
-  gap: 9px;
-}
-.option {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  border: 1px solid #383127;
-  padding: 12px;
-  cursor: pointer;
-  color: #ded5c6;
-  font-size: 13px;
-  transition: .2s;
-}
-.option:has(input:checked) {
-  border-color: var(--gold);
-  background: #b38b3a18;
-  color: var(--gold-light);
-}
-.option input {
-  accent-color: var(--gold);
-  width: 16px;
-  height: 16px;
-}
-footer {
-  text-align: center;
-  border-top: 1px solid #725b31;
-  padding: 30px 10px;
-  color: #8e8372;
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-@media (max-width: 480px) {
-  header { min-height: 330px; }
-  .category { padding: 19px 15px; }
-}
+:root{--gold:#d8b56a;--light:#f3dfaa;--black:#090909;--muted:#a59b88}
+*{box-sizing:border-box}
+body{margin:0;background:var(--black);color:#f7f1e6;font-family:Montserrat,sans-serif}
+header{text-align:center;padding:65px 20px;background:radial-gradient(ellipse at center,#4b391b55,transparent 65%),linear-gradient(#17130c,#090909);border-bottom:1px solid #9b793b66}
+.eyebrow{color:var(--gold);letter-spacing:5px;font-size:10px;text-transform:uppercase}
+h1{font-family:Cinzel,serif;font-size:clamp(34px,8vw,65px);line-height:1.15;font-weight:500;letter-spacing:3px;margin:22px 0 12px}
+h1 span{color:var(--gold)}
+.subtitle{color:#c8bdab;font-size:12px;letter-spacing:3px}
+.star{color:var(--gold);font-size:23px;margin:22px}
+main{width:min(680px,92%);margin:42px auto 80px}
+.intro{text-align:center;margin-bottom:35px}
+.intro h2{font-family:Cinzel,serif;font-weight:400;color:var(--light);font-size:23px}
+.intro p{color:var(--muted);font-size:13px;line-height:1.8}
+.panel,.category{background:linear-gradient(145deg,#191610,#100f0d);border:1px solid #725b31;padding:23px 20px;margin:17px 0}
+.panel{text-align:center}
+input[type=text]{width:100%;padding:15px;background:#090909;border:1px solid #725b31;color:white;font-size:16px;text-align:center;letter-spacing:2px;margin:15px 0}
+button{background:linear-gradient(120deg,#b58b43,#f3dfaa);color:#171109;border:0;padding:15px 25px;font-family:Montserrat,sans-serif;font-weight:600;letter-spacing:1px;cursor:pointer;width:100%;margin-top:12px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.hidden{display:none!important}
+.progress-wrap{margin:28px 0;color:var(--gold);font-size:11px;letter-spacing:1px}
+.progress{height:3px;background:#393126;margin-top:10px}
+.progress-bar{height:100%;width:0;background:var(--gold);transition:width .2s}
+.number{color:var(--gold);font-size:10px;letter-spacing:3px}
+.category h3{font-family:Cinzel,serif;font-weight:500;font-size:19px;margin:10px 0 18px}
+.options{display:grid;gap:9px}
+.option{display:flex;align-items:center;gap:12px;border:1px solid #383127;padding:12px;cursor:pointer;color:#ded5c6;font-size:13px}
+.option:has(input:checked){border-color:var(--gold);background:#b38b3a18;color:var(--light)}
+.option input{accent-color:var(--gold);width:16px;height:16px}
+.message{font-size:13px;line-height:1.7;margin-top:15px;color:var(--light)}
+footer{text-align:center;border-top:1px solid #725b31;padding:30px 10px;color:#8e8372;font-size:10px;letter-spacing:2px}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="eyebrow">Una noche para recordar</div>
-  <div class="star">✦</div>
-  <h1>THE FRIENDS<br><span>AWARDS</span></h1>
-  <div class="subtitle">2026 · EDICIÓN ESPECIAL</div>
-  <div class="star">✦</div>
-  <div class="eyebrow">The best of our year</div>
+<div class="eyebrow">Una noche para recordar</div>
+<div class="star">✦</div>
+<h1>THE FRIENDS<br><span>AWARDS</span></h1>
+<div class="subtitle">2026 · EDICIÓN ESPECIAL</div>
+<div class="star">✦</div>
+<div class="eyebrow">The best of our year</div>
 </header>
-
 <main>
-  <section class="intro">
-    <div class="eyebrow">Bienvenidos a la gala</div>
-    <h2>Que comiencen las votaciones</h2>
-    <p>Un año, miles de momentos y un grupo de personas inolvidables.<br>
-    Elegí a una sola persona en cada categoría.</p>
-  </section>
+<section class="intro">
+<div class="eyebrow">Bienvenidos a la gala</div>
+<h2>Que comiencen las votaciones</h2>
+<p>Un año, miles de momentos y un grupo de personas inolvidables.<br>Elegí a una sola persona en cada categoría.</p>
+</section>
 
-  <div class="progress-wrap">
-    <span id="progress-text">0 DE 16 CATEGORÍAS COMPLETADAS</span>
-    <div class="progress"><div class="progress-bar" id="progress-bar"></div></div>
-  </div>
+<section class="panel" id="login">
+<div class="eyebrow">Acceso de participantes</div>
+<h2 style="font-family:Cinzel,serif;color:var(--light)">Tu código personal</h2>
+<p style="color:var(--muted);font-size:13px">Ingresá el código que recibiste para comenzar a votar.</p>
+<input id="code" type="text" placeholder="TU CÓDIGO" autocomplete="off">
+<button id="enter">INGRESAR A LA GALA</button>
+<div id="login-message" class="message"></div>
+</section>
 
-  <form id="awards-form">
-    <div id="categories"></div>
-  </form>
+<section id="voting" class="hidden">
+<div class="progress-wrap">
+<span id="progress-text">0 DE 16 CATEGORÍAS COMPLETADAS</span>
+<div class="progress"><div class="progress-bar" id="progress-bar"></div></div>
+</div>
+<form id="awards-form">
+<div id="categories"></div>
+<button id="submit" type="submit">ENVIAR MI VOTACIÓN</button>
+</form>
+<div id="vote-message" class="message"></div>
+</section>
+
+<section id="success" class="panel hidden">
+<div class="star">✦</div>
+<h2 style="font-family:Cinzel,serif;color:var(--light)">¡Votación recibida!</h2>
+<p class="message">Tu participación en The Friends Awards 2026 quedó registrada. ¡Gracias por ser parte de este año!</p>
+</section>
 </main>
-
-<footer>
-  THE FRIENDS AWARDS 2026 · UNA GALA, CINCO PERSONAS, MIL HISTORIAS
-</footer>
+<footer>THE FRIENDS AWARDS 2026 · UNA GALA, CINCO PERSONAS, MIL HISTORIAS</footer>
 
 <script>
-const participants = ["Nadine", "Thiago", "Sasha", "Brisa", "Elías"];
+const SUPABASE_URL = "https://abgkeiljlzcmpucllyiy.supabase.co";
+const SUPABASE_KEY = "PEGAR_AQUI_LA_PUBLISHABLE_KEY";
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const categories = [
-  "El que siempre llega más tarde",
-  "El más gracioso",
-  "El más desaparecido",
-  "El más fiestero",
-  "El más probable en hacerse famoso",
-  "El más dramático",
-  "El que más habla",
-  "El personaje del año",
-  "El mejor compañero",
-  "El plot twist del año",
-  "La más pollera",
-  "El que mejor se viste",
-  "El más organizado",
-  "El más come bicho",
-  "El más deportista",
-  "El más alcohólico"
+const participants=["Nadine","Thiago","Sasha","Brisa","Elías"];
+const categories=[
+"El que siempre llega más tarde",
+"El más gracioso",
+"El más desaparecido",
+"El más fiestero",
+"El más probable en hacerse famoso",
+"El más dramático",
+"El que más habla",
+"El personaje del año",
+"El mejor compañero",
+"El plot twist del año",
+"La más pollera",
+"El que mejor se viste",
+"El más organizado",
+"El más come bicho",
+"El más deportista",
+"El más alcohólico"
 ];
 
-const container = document.getElementById("categories");
+let voterCode="";
+const container=document.getElementById("categories");
 
-categories.forEach((category, index) => {
-  const section = document.createElement("section");
-  section.className = "category";
-
-  const options = participants.map(person => `
-    <label class="option">
-      <input type="radio" name="category-${index}" value="${person}" required>
-      <span>${person}</span>
-    </label>
-  `).join("");
-
-  section.innerHTML = `
-    <div class="number">CATEGORÍA ${String(index + 1).padStart(2, "0")}</div>
-    <h3>${category}</h3>
-    <div class="options">${options}</div>
-  `;
-
-  container.appendChild(section);
+categories.forEach((category,index)=>{
+ const section=document.createElement("section");
+ section.className="category";
+ section.innerHTML=`
+ <div class="number">CATEGORÍA ${String(index+1).padStart(2,"0")}</div>
+ <h3>${category}</h3>
+ <div class="options">
+ ${participants.map(person=>`
+ <label class="option">
+ <input type="radio" name="category-${index}" value="${person}" required>
+ <span>${person}</span>
+ </label>`).join("")}
+ </div>`;
+ container.appendChild(section);
 });
 
-document.getElementById("awards-form").addEventListener("change", () => {
-  const completed = categories.filter((_, index) =>
-    document.querySelector(`input[name="category-${index}"]:checked`)
-  ).length;
+document.getElementById("enter").addEventListener("click",async()=>{
+ const button=document.getElementById("enter");
+ const message=document.getElementById("login-message");
+ voterCode=document.getElementById("code").value.trim().toUpperCase();
+ if(!voterCode){message.textContent="Ingresá tu código personal.";return;}
+ button.disabled=true;
+ button.textContent="VALIDANDO...";
+ message.textContent="";
+ try{
+   const {data,error}=await db.rpc("check_friends_awards_code",{p_code:voterCode});
+   if(error) throw error;
+   if(!data || data.valid!==true) throw new Error("Código inválido o ya utilizado.");
+   document.getElementById("login").classList.add("hidden");
+   document.getElementById("voting").classList.remove("hidden");
+ }catch(error){
+   message.textContent=error.message||"No pudimos validar el código.";
+ }finally{
+   button.disabled=false;
+   button.textContent="INGRESAR A LA GALA";
+ }
+});
 
-  document.getElementById("progress-text").textContent =
-    `${completed} DE 16 CATEGORÍAS COMPLETADAS`;
+document.getElementById("awards-form").addEventListener("change",()=>{
+ const completed=categories.filter((_,index)=>
+ document.querySelector(`input[name="category-${index}"]:checked`)).length;
+ document.getElementById("progress-text").textContent=`${completed} DE 16 CATEGORÍAS COMPLETADAS`;
+ document.getElementById("progress-bar").style.width=`${completed/16*100}%`;
+});
 
-  document.getElementById("progress-bar").style.width =
-    `${completed / 16 * 100}%`;
+document.getElementById("awards-form").addEventListener("submit",async(event)=>{
+ event.preventDefault();
+ const button=document.getElementById("submit");
+ const message=document.getElementById("vote-message");
+ const selected=categories.map((_,index)=>
+ document.querySelector(`input[name="category-${index}"]:checked`));
+ if(selected.some(item=>!item)){message.textContent="Completá las 16 categorías.";return;}
+ button.disabled=true;
+ button.textContent="ENVIANDO...";
+ message.textContent="";
+ try{
+   const votes=selected.map((item,index)=>({
+     category_id:index+1,
+     candidate_id:participants.indexOf(item.value)+1
+   }));
+   const {data,error}=await db.rpc("submit_friends_awards_votes",{
+     p_code:voterCode,
+     p_votes:votes
+   });
+   if(error) throw error;
+   if(!data || data.success!==true) throw new Error("No se pudo registrar la votación.");
+   document.getElementById("voting").classList.add("hidden");
+   document.getElementById("success").classList.remove("hidden");
+ }catch(error){
+   message.textContent=error.message||"Ocurrió un error al enviar los votos.";
+   button.disabled=false;
+   button.textContent="ENVIAR MI VOTACIÓN";
+ }
 });
 </script>
-
 </body>
 </html>
