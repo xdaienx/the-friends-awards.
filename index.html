@@ -49,6 +49,7 @@ footer{text-align:center;border-top:1px solid #725b31;padding:30px 10px;color:#8
 <div class="star">✦</div>
 <div class="eyebrow">The best of our year</div>
 </header>
+
 <main>
 <section class="intro">
 <div class="eyebrow">Bienvenidos a la gala</div>
@@ -80,112 +81,138 @@ footer{text-align:center;border-top:1px solid #725b31;padding:30px 10px;color:#8
 <section id="success" class="panel hidden">
 <div class="star">✦</div>
 <h2 style="font-family:Cinzel,serif;color:var(--light)">¡Votación recibida!</h2>
-<p class="message">Tu participación en The Friends Awards 2026 quedó registrada. ¡Gracias por ser parte de este año!</p>
+<p class="message">Tu participación quedó registrada. ¡Gracias por ser parte de este año!</p>
 </section>
 </main>
+
 <footer>THE FRIENDS AWARDS 2026 · UNA GALA, CINCO PERSONAS, MIL HISTORIAS</footer>
 
 <script>
 const SUPABASE_URL = "https://abgkeiljlzcmpucllyiy.supabase.co";
-const SUPABASE_KEY = "PEGAR_AQUI_LA_PUBLISHABLE_KEY";
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const SUPABASE_KEY = "sb_publishable_xh1UgWf7rUEzOYq7xQIpWw_ypSMrif0";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-const participants=["Nadine","Thiago","Sasha","Brisa","Elías"];
-const categories=[
-"El que siempre llega más tarde",
-"El más gracioso",
-"El más desaparecido",
-"El más fiestero",
-"El más probable en hacerse famoso",
-"El más dramático",
-"El que más habla",
-"El personaje del año",
-"El mejor compañero",
-"El plot twist del año",
-"La más pollera",
-"El que mejor se viste",
-"El más organizado",
-"El más come bicho",
-"El más deportista",
-"El más alcohólico"
-];
+let voterCode = "";
+let categories = [];
+let participants = [];
 
-let voterCode="";
-const container=document.getElementById("categories");
+const $ = id => document.getElementById(id);
 
-categories.forEach((category,index)=>{
- const section=document.createElement("section");
- section.className="category";
- section.innerHTML=`
- <div class="number">CATEGORÍA ${String(index+1).padStart(2,"0")}</div>
- <h3>${category}</h3>
- <div class="options">
- ${participants.map(person=>`
- <label class="option">
- <input type="radio" name="category-${index}" value="${person}" required>
- <span>${person}</span>
- </label>`).join("")}
- </div>`;
- container.appendChild(section);
+async function loadData() {
+  const [cats, people] = await Promise.all([
+    db.from("fa_categories").select("id,name").eq("active",true).order("id"),
+    db.from("fa_candidates").select("id,name").eq("active",true).order("id")
+  ]);
+
+  if (cats.error) throw cats.error;
+  if (people.error) throw people.error;
+  if (cats.data.length !== 16 || people.data.length !== 5) {
+    throw new Error("No se encontraron las 16 categorías y los 5 participantes.");
+  }
+
+  categories = cats.data;
+  participants = people.data;
+
+  $("categories").innerHTML = "";
+
+  categories.forEach((category,index) => {
+    const section = document.createElement("section");
+    section.className = "category";
+    section.innerHTML = `
+      <div class="number">CATEGORÍA ${String(index+1).padStart(2,"0")}</div>
+      <h3>${category.name}</h3>
+      <div class="options">
+        ${participants.map(person => `
+          <label class="option">
+            <input type="radio" name="category-${index}" value="${person.id}" required>
+            <span>${person.name}</span>
+          </label>
+        `).join("")}
+      </div>`;
+    $("categories").appendChild(section);
+  });
+}
+
+$("enter").addEventListener("click", async () => {
+  const button = $("enter");
+  button.disabled = true;
+  button.textContent = "VALIDANDO...";
+  $("login-message").textContent = "";
+  voterCode = $("code").value.trim().toUpperCase();
+
+  try {
+    if (!voterCode) throw new Error("Ingresá tu código personal.");
+
+    const {data,error} = await db.rpc("check_friends_awards_code", {
+      p_code: voterCode
+    });
+
+    if (error) throw error;
+    if (!data || data.valid !== true) {
+      throw new Error("Código inválido o ya utilizado.");
+    }
+
+    await loadData();
+    $("login").classList.add("hidden");
+    $("voting").classList.remove("hidden");
+  } catch (error) {
+    $("login-message").textContent = error.message || "No pudimos validar el código.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "INGRESAR A LA GALA";
+  }
 });
 
-document.getElementById("enter").addEventListener("click",async()=>{
- const button=document.getElementById("enter");
- const message=document.getElementById("login-message");
- voterCode=document.getElementById("code").value.trim().toUpperCase();
- if(!voterCode){message.textContent="Ingresá tu código personal.";return;}
- button.disabled=true;
- button.textContent="VALIDANDO...";
- message.textContent="";
- try{
-   const {data,error}=await db.rpc("check_friends_awards_code",{p_code:voterCode});
-   if(error) throw error;
-   if(!data || data.valid!==true) throw new Error("Código inválido o ya utilizado.");
-   document.getElementById("login").classList.add("hidden");
-   document.getElementById("voting").classList.remove("hidden");
- }catch(error){
-   message.textContent=error.message||"No pudimos validar el código.";
- }finally{
-   button.disabled=false;
-   button.textContent="INGRESAR A LA GALA";
- }
+$("awards-form").addEventListener("change", () => {
+  const completed = categories.filter((_,i) =>
+    document.querySelector(`input[name="category-${i}"]:checked`)
+  ).length;
+
+  $("progress-text").textContent = `${completed} DE 16 CATEGORÍAS COMPLETADAS`;
+  $("progress-bar").style.width = `${completed/16*100}%`;
 });
 
-document.getElementById("awards-form").addEventListener("change",()=>{
- const completed=categories.filter((_,index)=>
- document.querySelector(`input[name="category-${index}"]:checked`)).length;
- document.getElementById("progress-text").textContent=`${completed} DE 16 CATEGORÍAS COMPLETADAS`;
- document.getElementById("progress-bar").style.width=`${completed/16*100}%`;
-});
+$("awards-form").addEventListener("submit", async event => {
+  event.preventDefault();
 
-document.getElementById("awards-form").addEventListener("submit",async(event)=>{
- event.preventDefault();
- const button=document.getElementById("submit");
- const message=document.getElementById("vote-message");
- const selected=categories.map((_,index)=>
- document.querySelector(`input[name="category-${index}"]:checked`));
- if(selected.some(item=>!item)){message.textContent="Completá las 16 categorías.";return;}
- button.disabled=true;
- button.textContent="ENVIANDO...";
- message.textContent="";
- try{
-   const votes=selected.map((item,index)=>({
-     category_id:index+1,
-     candidate_id:participants.indexOf(item.value)+1
-   }));
-   const {data,error}=await db.rpc("submit_friends_awards_votes",{
-     p_code:voterCode,
-     p_votes:votes
-   });
-   if(error) throw error;
-   if(!data || data.success!==true) throw new Error("No se pudo registrar la votación.");
-   document.getElementById("voting").classList.add("hidden");
-   document.getElementById("success").classList.remove("hidden");
- }catch(error){
-   message.textContent=error.message||"Ocurrió un error al enviar los votos.";
-   button.disabled=false;
-   button.textContent="ENVIAR MI VOTACIÓN";
- }
+  const button = $("submit");
+  const message = $("vote-message");
+  const selected = categories.map((_,i) =>
+    document.querySelector(`input[name="category-${i}"]:checked`)
+  );
+
+  if (selected.some(x => !x)) {
+    message.textContent = "Completá las 16 categorías.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "ENVIANDO...";
+  message.textContent = "";
+
+  try {
+    const votes = selected.map((item,index) => ({
+      category_id: categories[index].id,
+      candidate_id: Number(item.value)
+    }));
+
+    const {data,error} = await db.rpc("submit_friends_awards_votes", {
+      p_code: voterCode,
+      p_votes: votes
+    });
+
+    if (error) throw error;
+    if (!data || data.success !== true) {
+      throw new Error("No se pudo registrar la votación.");
+    }
+
+    $("voting").classList.add("hidden");
+    $("success").classList.remove("hidden");
+  } catch (error) {
+    message.textContent = error.message || "Ocurrió un error al enviar los votos.";
+    button.disabled = false;
+    button.textContent = "ENVIAR MI VOTACIÓN";
+  }
 });
 </script>
 </body>
